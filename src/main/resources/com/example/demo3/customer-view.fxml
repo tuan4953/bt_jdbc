@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.demo3.CustomerController"
+            prefWidth="900" prefHeight="550">
+
+    <!-- TITLE -->
+
+    <top>
+        <Label text="CUSTOMER MANAGEMENT SYSTEM"
+               style="-fx-font-size:22px; -fx-font-weight:bold;"
+               BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="20" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+
+    <!-- FORM -->
+
+    <left>
+        <VBox spacing="15" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="20" left="40"/>
+            </padding>
+
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="ID"/>
+                <TextField fx:id="idField" GridPane.columnIndex="1"/>
+
+                <Label text="First Name" GridPane.rowIndex="1"/>
+                <TextField fx:id="firstNameField"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Last Name" GridPane.rowIndex="2"/>
+                <TextField fx:id="lastNameField"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Birth Date (YYYY-MM-DD)"
+                       GridPane.rowIndex="3"/>
+                <TextField fx:id="birthDateField"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+
+            <!-- BUTTONS -->
+
+            <HBox spacing="15">
+
+                <Button text="Add"
+                        prefWidth="90"
+                        onAction="#addCustomer"/>
+
+                <Button text="Update"
+                        prefWidth="90"
+                        onAction="#updateCustomer"/>
+
+                <Button text="Delete"
+                        prefWidth="90"
+                        onAction="#deleteCustomer"/>
+
+            </HBox>
+
+        </VBox>
+    </left>
+
+
+    <!-- TABLE -->
+
+    <center>
+
+        <TableView fx:id="customerTable">
+
+            <columns>
+
+                <TableColumn fx:id="idColumn"
+                             text="ID"
+                             prefWidth="80"/>
+
+                <TableColumn fx:id="firstNameColumn"
+                             text="First Name"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="lastNameColumn"
+                             text="Last Name"
+                             prefWidth="150"/>
+
+                <TableColumn fx:id="birthDateColumn"
+                             text="Birth Date"
+                             prefWidth="150"/>
+
+            </columns>
+
+        </TableView>
+
+    </center>
+
+</BorderPane>
